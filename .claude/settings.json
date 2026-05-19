@@ -1,0 +1,26 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd /Users/jnoone/Documents/Claude/claude-finance-close-agent && python -m pytest evals/test_pipeline.py -v --tb=short 2>&1 | tail -20"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if echo \"$CLAUDE_TOOL_INPUT\" | grep -q '\\.env\"'; then echo 'Blocked: do not edit .env directly'; exit 2; fi"
+          }
+        ]
+      }
+    ]
+  }
+}
